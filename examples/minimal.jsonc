@@ -1,0 +1,11 @@
+{
+  "agents": [],
+  "mcps": [],
+  "commands": [],
+  "skills": [],
+  "custom_tools": [],
+  "tools": {},
+  "config": {
+    "model": "anthropic/claude-sonnet-4-5"
+  }
+}

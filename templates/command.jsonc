@@ -1,0 +1,6 @@
+{
+  "template": "{{prompt}}",
+  "description": "{{description}}",
+  "agent": "build",
+  "model": "anthropic/claude-sonnet-4-5"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "local",
+  "command": ["npx", "-y", "@modelcontextprotocol/server-{{name}}"],
+  "enabled": true,
+  "environment": {}
+}

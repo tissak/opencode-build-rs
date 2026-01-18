@@ -1,0 +1,8 @@
+{
+  "agents": [],
+  "mcps": [],
+  "tools": [],
+  "config": {
+    "model": "anthropic/claude-sonnet-4-5"
+  }
+}
