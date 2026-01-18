@@ -42,6 +42,9 @@ fn run() -> Result<(), ConfigError> {
         Commands::Build(args) => {
             commands::build::run(&args)?;
         }
+        Commands::Interactive(args) => {
+            commands::interactive::run(&args)?;
+        }
     }
 
     Ok(())

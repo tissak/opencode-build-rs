@@ -1,5 +1,5 @@
 // CLI argument parsing using clap derive API
-use crate::commands::{build, init, list, new, validate};
+use crate::commands::{build, init, interactive, list, new, validate};
 use clap::{Parser, Subcommand};
 
 #[derive(Parser)]
@@ -32,4 +32,7 @@ pub enum Commands {
 
     /// Generate OpenCode configuration from template
     Build(build::BuildArgs),
+
+    /// Interactive template builder
+    Interactive(interactive::InteractiveArgs),
 }
