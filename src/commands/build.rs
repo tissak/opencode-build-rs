@@ -1,4 +1,5 @@
 use clap::Args;
+use json_strip_comments::StripComments;
 use std::path::PathBuf;
 
 #[derive(Args, Debug)]
@@ -196,7 +197,15 @@ pub fn run(args: &BuildArgs) -> Result<(), crate::error::ConfigError> {
     for mcp_name in &template.mcps {
         let mcp_path = master_dir.join("mcps").join(format!("{}.jsonc", mcp_name));
         let content = std::fs::read_to_string(&mcp_path)?;
-        let mcp_config: serde_jsonc::Value = serde_jsonc::from_str(&content)?;
+        let mut data = String::from(&content);
+        json_strip_comments::strip(&mut data).map_err(|e| {
+            anyhow::anyhow!(
+                "Failed to strip comments from {}: {}",
+                mcp_path.display(),
+                e
+            )
+        })?;
+        let mcp_config: serde_jsonc::Value = serde_jsonc::from_str(&data)?;
         mcp_configs.insert(mcp_name.clone(), mcp_config);
     }
     if !mcp_configs.is_empty() {
@@ -210,7 +219,15 @@ pub fn run(args: &BuildArgs) -> Result<(), crate::error::ConfigError> {
             .join(format!("{}.jsonc", command_name));
         if jsonc_path.exists() {
             let content = std::fs::read_to_string(&jsonc_path)?;
-            let command_config: serde_jsonc::Value = serde_jsonc::from_str(&content)?;
+            let mut data = String::from(&content);
+            json_strip_comments::strip(&mut data).map_err(|e| {
+                anyhow::anyhow!(
+                    "Failed to strip comments from {}: {}",
+                    jsonc_path.display(),
+                    e
+                )
+            })?;
+            let command_config: serde_jsonc::Value = serde_jsonc::from_str(&data)?;
             commands.insert(command_name.clone(), command_config);
         }
     }

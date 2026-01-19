@@ -1,5 +1,6 @@
 use crate::config::master;
 use clap::{Args, Subcommand};
+use json_strip_comments;
 use serde_jsonc;
 
 #[derive(Args, Debug)]
@@ -48,8 +49,16 @@ fn list_directory(
 
 fn validate_jsonc_file(path: &std::path::Path) -> Result<(), crate::error::ConfigError> {
     let content = std::fs::read_to_string(path)?;
+    let mut data = String::from(&content);
+    json_strip_comments::strip(&mut data).map_err(|e| {
+        crate::error::ConfigError::ParseError(format!(
+            "Failed to strip comments from {}: {}",
+            path.display(),
+            e
+        ))
+    })?;
 
-    if let Err(e) = serde_jsonc::from_str::<serde_jsonc::Value>(&content) {
+    if let Err(e) = serde_jsonc::from_str::<serde_jsonc::Value>(&data) {
         tracing::warn!("Invalid JSONC in {}: {}", path.display(), e);
         Err(crate::error::ConfigError::InvalidJsonc(
             path.to_string_lossy().to_string(),

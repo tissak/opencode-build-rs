@@ -1,12 +1,5 @@
 use std::fs;
 
-pub fn parse_template_file(path: &std::path::Path) -> anyhow::Result<Template> {
-    let content = fs::read_to_string(path)?;
-    let raw: RawTemplate = serde_jsonc::from_str(&content)
-        .map_err(|e| anyhow::anyhow!("Failed to parse template file {}: {}", path.display(), e))?;
-    Ok(raw.into())
-}
-
 #[derive(Debug, serde::Deserialize)]
 struct RawTemplate {
     #[serde(default)]
@@ -66,4 +59,21 @@ impl From<RawTemplate> for Template {
             custom_tools,
         }
     }
+}
+
+use json_strip_comments;
+
+pub fn parse_template_file(path: &std::path::Path) -> anyhow::Result<Template> {
+    let content = fs::read_to_string(path)?;
+    let mut data = String::from(&content);
+    json_strip_comments::strip(&mut data).map_err(|e| {
+        anyhow::anyhow!(
+            "Failed to strip comments from template file {}: {}",
+            path.display(),
+            e
+        )
+    })?;
+    let raw: RawTemplate = serde_jsonc::from_str(&data)
+        .map_err(|e| anyhow::anyhow!("Failed to parse template file {}: {}", path.display(), e))?;
+    Ok(raw.into())
 }

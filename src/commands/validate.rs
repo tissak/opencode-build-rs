@@ -91,7 +91,15 @@ fn validate_master(master_dir: &std::path::PathBuf) -> Result<(), crate::error::
                         let content = fs::read_to_string(&path)
                             .map_err(|e| crate::error::ConfigError::Io(e))?;
 
-                        match serde_jsonc::from_str::<serde_jsonc::Value>(&content) {
+                        let mut data = String::from(&content);
+                        json_strip_comments::strip(&mut data).map_err(|e| {
+                            crate::error::ConfigError::ParseError(format!(
+                                "Failed to strip comments from {}: {}",
+                                path.display(),
+                                e
+                            ))
+                        })?;
+                        match serde_jsonc::from_str::<serde_jsonc::Value>(&data) {
                             Ok(_) => {}
                             Err(e) => {
                                 println!("  ✗ {}: {}", path.display(), e);
@@ -108,7 +116,15 @@ fn validate_master(master_dir: &std::path::PathBuf) -> Result<(), crate::error::
                     let content =
                         fs::read_to_string(&path).map_err(|e| crate::error::ConfigError::Io(e))?;
 
-                    match serde_jsonc::from_str::<serde_jsonc::Value>(&content) {
+                    let mut data = String::from(&content);
+                    json_strip_comments::strip(&mut data).map_err(|e| {
+                        crate::error::ConfigError::ParseError(format!(
+                            "Failed to strip comments from {}: {}",
+                            path.display(),
+                            e
+                        ))
+                    })?;
+                    match serde_jsonc::from_str::<serde_jsonc::Value>(&data) {
                         Ok(_) => {}
                         Err(e) => {
                             println!("  ✗ {}: {}", path.display(), e);
@@ -336,7 +352,15 @@ fn validate_template(
 fn validate_jsonc_syntax(path: &std::path::Path) -> Result<(), crate::error::ConfigError> {
     let content = fs::read_to_string(path).map_err(|e| crate::error::ConfigError::Io(e))?;
 
-    serde_jsonc::from_str::<serde_jsonc::Value>(&content).map_err(|e| {
+    let mut data = String::from(&content);
+    json_strip_comments::strip(&mut data).map_err(|e| {
+        crate::error::ConfigError::ParseError(format!(
+            "Failed to strip comments from {}: {}",
+            path.display(),
+            e
+        ))
+    })?;
+    serde_jsonc::from_str::<serde_jsonc::Value>(&data).map_err(|e| {
         crate::error::ConfigError::InvalidJsonc(path.display().to_string(), e.to_string())
     })?;
 
