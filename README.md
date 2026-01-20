@@ -1,18 +1,18 @@
-# opencode-builder
+# OpenCode-builder
 
-A Rust CLI tool that manages OpenCode configurations through filesystem-based templates.
+A Rust CLI tool that manages OpenCode ([https://opencode.ai/](https://opencode.ai/)) configurations through filesystem-based templates.
 
 ## Warning
 
-This is a quick ai coded proof of concept for making snapshots of different opencode configs for testing. Not at all designed for production use.
+This is a quick ai coded proof of concept for making snapshots of different OpenCode configs for testing. Not at all designed for production use.
 
 ## Why?
 
-Opencode can help with many very different problem types. Rather than mixing all the use cases into a bloated opencode instance, this project allows you to build a collection of opencode capabilities/agents that best suit the purpose, sourced from a collection of primitives. You can use this with the merge/inheritance config approach so that you have a global config combined with the generated configs or you can spawn a docker container with the config to have an isolated set of capabilities in a sandbox.
+OpenCode can help with many very different problem types. Rather than mixing all the use cases into a bloated OpenCode instance, this project allows you to build a collection of OpenCode capabilities/agents that best suit the purpose, sourced from a collection of primitives. You can use this with the merge/inheritance config approach so that you have a global config combined with the generated configs or you can spawn a docker container with the config to have an isolated set of capabilities in a sandbox.
 
 ## ✨ Features
 
-`opencode-builder` is designed to streamline the process of managing your OpenCode configurations with a focus on simplicity, flexibility, and robust templating capabilities.
+`OpenCode-builder` is designed to streamline the process of managing your OpenCode configurations with a focus on simplicity, flexibility, and robust templating capabilities.
 
 *   **Template-Driven Configuration**: Generate complex OpenCode setups from reusable, filesystem-based templates.
 *   **Handlebars Templating**: Leverage the power of the `handlebars` engine for dynamic and expressive configuration generation.
@@ -23,20 +23,20 @@ Opencode can help with many very different problem types. Rather than mixing all
 
 ## 📦 Installation
 
-To install `opencode-builder`, you must have the [Rust toolchain](https://www.rust-lang.org/tools/install) installed on your system.
+To install `OpenCode-builder`, you must have the [Rust toolchain](https://www.rust-lang.org/tools/install) installed on your system.
 
 Use `cargo` to install directly from the crates.io registry (or locally from the project root):
 
 ```bash
 # Install from crates.io (if published)
-cargo install opencode-builder
+cargo install OpenCode-builder
 # OR build and install from the local repository
 cargo install --path .
 ```
 
 ## 🚀 Usage
 
-The primary use case for `opencode-builder` is applying a template to generate a new configuration.
+The primary use case for `OpenCode-builder` is applying a template to generate a new configuration.
 
 ### Basic Template Application
 
