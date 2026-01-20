@@ -2,6 +2,10 @@
 
 A Rust CLI tool that manages OpenCode configurations through filesystem-based templates.
 
+## Warning
+
+This is a quick ai coded proof of concept for making snapshots of different opencode configs for testing. Not at all designed for production use.
+
 ## Why?
 
 Opencode can help with many very different problem types. Rather than mixing all the use cases into a bloated opencode instance, this project allows you to build a collection of opencode capabilities/agents that best suit the purpose, sourced from a collection of primitives. You can use this with the merge/inheritance config approach so that you have a global config combined with the generated configs or you can spawn a docker container with the config to have an isolated set of capabilities in a sandbox.
